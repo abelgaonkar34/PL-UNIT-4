@@ -1,0 +1,53 @@
+​3. Write a program to accept two strings and perform operations using inbuilt functions (copy, reverse, length, compare, concatenate).
+
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char s1[100], s2[100], copyStr[100], concatStr[200];
+    int i, len1;
+
+    printf("Enter first string: ");
+    scanf("%s", s1);
+
+    printf("Enter second string: ");
+    scanf("%s", s2);
+
+    strcpy(copyStr, s1);
+    printf("\nCopied string: %s\n", copyStr);
+
+    len1 = strlen(s1);
+    printf("Reverse of first string: ");
+    for (i = len1 - 1; i >= 0; i--) {
+        printf("%c", s1[i]);
+    }
+    printf("\n");
+
+    printf("Length of first string: %zu\n", strlen(s1));
+    printf("Length of second string: %zu\n", strlen(s2));
+
+    int cmp = strcmp(s1, s2);
+    if (cmp == 0) {
+        printf("Comparison: Both strings are equal.\n");
+    } else if (cmp < 0) {
+        printf("Comparison: First string comes before second string.\n");
+    } else {
+        printf("Comparison: First string comes after second string.\n");
+    }
+
+    strcpy(concatStr, s1);
+    strcat(concatStr, s2);
+    printf("Concatenated string: %s\n", concatStr);
+
+    return 0;
+}
+
+OUTPUT
+​Enter first string: Hello
+Enter second string: World
+​Copied string: Hello
+Reverse of first string: olleH
+Length of first string: 5
+Length of second string: 5
+Comparison: First string comes before second string.
+Concatenated string: HelloWorld
