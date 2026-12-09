@@ -1,0 +1,38 @@
+​2. Write a program to define a union containing an integer, a float, and a character, and demonstrate how memory is shared among its members.
+
+#include <stdio.h>
+
+union Data {
+    int i;
+    float f;
+    char c;
+};
+
+int main() {
+    union Data d;
+
+    printf("Size of union Data: %zu bytes\n\n", sizeof(d));
+
+    d.i = 65;
+    printf("After assigning int (65):\n");
+    printf("d.i = %d | d.c = %c\n\n", d.i, d.c);
+
+    d.f = 12.5;
+    printf("After assigning float (12.5):\n");
+    printf("d.f = %.2f | d.i (overwritten) = %d\n\n", d.f, d.i);
+
+    d.c = 'Z';
+    printf("After assigning char ('Z'):\n");
+    printf("d.c = %c | d.f (overwritten) = %.2f\n", d.c, d.f);
+
+    return 0;
+}
+
+OUTPUT
+​Size of union Data: 4 bytes
+​After assigning int (65):
+d.i = 65 | d.c = A
+​After assigning float (12.5):
+d.f = 12.50 | d.i (overwritten) = 1095233536
+​After assigning char ('Z'):
+d.c = Z | d.f (overwritten) = 12.50
